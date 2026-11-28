@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhash Travel Service | Since 1984 — We Convert Your Travel Dreams Into Reality!</title>
+  <meta name="description" content="Subhash Travel Service (Since 1984) — A proud 3-generation travel legacy founded by Shri Subhash Chand Gupta, now led by Ramesh Chand Gupta with Pavitra Gupta. India's Very First Authorised IRCTC E-Ticketing Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Continuous Marquee Bar — SERVING SINCE 1984 Only -->
+  <div class="top-bar">
+    <div class="marquee-wrapper" aria-label="Serving Since 1984">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+          <span>SERVING SINCE 1984</span><span class="m-sep">•</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header — Centered Two-Row Editorial Layout -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" aria-label="Subhash Travel Service Home">
+        <img src="STS LOGO PG.png" alt="Subhash Travel Service Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex';" />
+        <div id="fallback-logo" class="fallback-logo" style="display:none;">
+          <div class="brand-title-wrap">
+            <span class="brand-subhash">Subhash</span>
+            <span class="brand-travel">Travel Service</span>
+            <span class="brand-tagline">We convert your travel dreams into reality!</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="header-nav-bar">
+        <nav class="main-nav" id="mainNav">
+          <a href="#heritage">Our Legacy</a>
+          <a href="#services">Services</a>
+          <a href="#why-us">Why Book With Us</a>
+          <a href="#home">Plan a Trip</a>
+          <a href="#offices">Offices</a>
+          <a href="#" class="nav-pay-trigger open-pay-modal">Pay Here</a>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot-orange"></span> A 3-Generation Family Legacy Since 1984
+        </div>
+        <h1>We convert your <span class="text-sky">travel dreams</span> into <span class="text-navy">reality!</span></h1>
+        <p class="hero-subtitle">
+          Over four decades of bespoke travel curation, seamless global ticketing, and corporate mobility—proudly recognized as <strong>India’s Very First Authorised IRCTC E-Ticketing Agent</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-orange">Explore Services</a>
+        </div>
+
+        <div class="hero-trust-strip">
+          <div class="trust-item">
+            <strong>3 Generations</strong>
+            <span>Family-Led Trust Since 1984</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong>1st in India</strong>
+            <span>Authorised IRCTC Agent</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong>2 Delhi Hubs</strong>
+            <span>Naya Bazaar &amp; Kalyan Vihar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fast Track Enquiry Card -->
+      <div class="hero-card" id="enquiry">
+        <div class="hero-card-header">
+          <span class="card-tag">FAST TRACK DESK</span>
+          <h2>Quick Travel Enquiry</h2>
+          <p>Submit your requirement directly via WhatsApp or Email.</p>
+        </div>
+        <form id="quickEnquiryForm" class="enquiry-form">
+          <div class="form-group">
+            <label for="qName">Full Name *</label>
+            <input type="text" id="qName" required placeholder="Enter your name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qPhone">Mobile / WhatsApp *</label>
+              <input type="tel" id="qPhone" required placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="qService">Service Needed *</label>
+              <select id="qService" required>
+                <option value="Railway Ticketing (IRCTC Authorised)">Railway Ticketing</option>
+                <option value="Domestic & International Airline Ticketing">Airline Ticketing</option>
+                <option value="Hotel Reservations">Hotel Reservations</option>
+                <option value="Incentive Tour Packages">Incentive Tour Packages</option>
+                <option value="Visa Assistance">Visa Assistance</option>
+                <option value="Corporate Bookings">Corporate Bookings</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qDest">Destination / Route</label>
+              <input type="text" id="qDest" placeholder="e.g., Delhi – London / Ladakh" />
+            </div>
+            <div class="form-group">
+              <label for="qDate">Preferred Travel Date</label>
+              <input type="date" id="qDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="qNotes">Special Requirements</label>
+            <textarea id="qNotes" rows="2" placeholder="Number of travelers, preferred airlines, hotel star rating, visa country, or corporate GST details..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="qDesk">Preferred WhatsApp Desk</label>
+            <select id="qDesk">
+              <option value="919810058009">Primary Desk (+91 98100 58009)</option>
+              <option value="918750058009">Alternate Desk (+91 87500 58009)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-orange btn-full">Send Enquiry via WhatsApp →</button>
+          <button type="button" id="quickEmailBtn" class="btn btn-navy btn-full btn-email-submit">✉ Send Enquiry via Email</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Spotlight -->
+  <section id="heritage" class="heritage-section">
+    <div class="container heritage-box">
+      <div class="heritage-badge-col">
+        <div class="seal-circle">
+          <div class="seal-inner-ring">
+            <span class="seal-top">ESTD.</span>
+            <span class="seal-year">1984</span>
+            <span class="seal-divider"></span>
+            <span class="seal-bot">NEW DELHI</span>
+          </div>
+        </div>
+      </div>
+      <div class="heritage-text-col">
+        <span class="section-kicker text-emerald">3-GENERATION LEGACY • PIONEERING INDIAN TRAVEL</span>
+        <h2>India’s Very First Authorised IRCTC E-Ticketing Agent</h2>
+        <p>
+          Proudly standing as a <strong>three-generation family business</strong>, Subhash Travel Service was founded in <strong>1984 by Shri Subhash Chand Gupta</strong>, starting with traditional counter-based railway ticket bookings. The moment Indian Railways introduced computerized online ticketing, we joined hands with the Indian Government initiative to become the country’s very first authorised pioneer in the e-ticketing industry.
+        </p>
+        <p class="heritage-subpara">
+          Today, this proud legacy is carried forward under the leadership of <strong>Ramesh Chand Gupta</strong>, with <strong>Pavitra Gupta</strong> actively assisting him in modernizing client experiences. While we began solely with railway reservations, the enduring trust and satisfaction of our clients inspired us to expand—evolving into the comprehensive, full-service travel consultancy we are today.
+        </p>
+
+        <div class="generations-strip">
+          <div class="gen-pill">
+            <span class="gen-tag">1ST GENERATION • FOUNDER</span>
+            <strong>Shri Subhash Chand Gupta</strong>
+          </div>
+          <div class="gen-pill">
+            <span class="gen-tag">2ND GENERATION • LEADERSHIP</span>
+            <strong>Ramesh Chand Gupta</strong>
+          </div>
+          <div class="gen-pill">
+            <span class="gen-tag">3RD GENERATION • OPERATIONS</span>
+            <strong>Pavitra Gupta</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker text-sky">OUR PORTFOLIO</span>
+        <h2>Comprehensive Travel &amp; Mobility Solutions</h2>
+        <p>Select any service below to initiate an instant booking conversation with our specialists.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card featured-card">
+          <div class="card-ribbon">1ST AUTHORISED AGENT</div>
+          <div class="service-icon icon-emerald">🚆</div>
+          <h3>Railway Ticketing</h3>
+          <p>Official, high-priority rail reservations backed by our legacy as India’s very first authorised IRCTC E-Ticketing Agent—including premium express &amp; tourist trains.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20need%20assistance%20with%20Railway%20Ticketing." target="_blank" rel="noopener" class="service-link">Book Rail Tickets →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon icon-sky">✈</div>
+          <h3>Domestic &amp; International Airline Ticketing</h3>
+          <p>Complete end-to-end flight booking solutions backed by decades of experienced consultancy—giving you tailored route suggestions, dedicated human support, and complete peace of mind away from online booking frauds.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20need%20assistance%20with%20Airline%20Ticketing." target="_blank" rel="noopener" class="service-link">Enquire Flights →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon icon-navy">🏨</div>
+          <h3>Hotel Reservations</h3>
+          <p>Handpicked luxury resorts, heritage palaces, and business-class stays worldwide with preferred corporate rates and verified guest amenities.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20would%20like%20to%20book%20a%20Hotel%20Reservation." target="_blank" rel="noopener" class="service-link">Reserve Stays →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon icon-orange">🌍</div>
+          <h3>Incentive Tour Packages</h3>
+          <p>Exclusively personalized, thoughtfully organized tour packages crafted around your exact requirements—carefully tailored to your destination, age group, gathering size, special occasion, and purpose of travel.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20am%20interested%20in%20Incentive%20Tour%20Packages." target="_blank" rel="noopener" class="service-link">Explore Packages →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon icon-sky">🛂</div>
+          <h3>Visa Assistance</h3>
+          <p>End-to-end documentation review, systematic file sequencing, and biometric/submission appointment scheduling for tourist, business, student, and transit visas worldwide—with doorstep assistance so you never need to visit the visa centre unless mandatory.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20need%20Visa%20Assistance." target="_blank" rel="noopener" class="service-link">Request Visa Help →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon icon-navy">💼</div>
+          <h3>Corporate Bookings</h3>
+          <p>Dedicated executive travel desk management, GST-compliant invoicing, MICE logistics, and seamless last-minute itinerary modifications.</p>
+          <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20would%20like%20to%20discuss%20Corporate%20Bookings." target="_blank" rel="noopener" class="service-link">Corporate Desk →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Book With Us Section -->
+  <section id="why-us" class="why-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker text-orange">THE SUBHASH ADVANTAGE</span>
+        <h2>Why Book With Subhash Travel Service</h2>
+        <p>Four decades of verified trust, human accountability, and personalized care—so every journey is effortless from planning to return.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num num-navy">01</div>
+          <h3>40+ Years of 3-Generation Trust (Since 1984)</h3>
+          <p>Founded by Shri Subhash Chand Gupta and carried forward across three generations, our reputation is built on long-term family relationships rather than one-time transactions.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num num-emerald">02</div>
+          <h3>India’s Very First Authorised IRCTC Pioneer</h3>
+          <p>As the country’s first government-partnered authorised IRCTC E-Ticketing Agent, we bring unmatched expertise and reliability to every railway reservation.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num num-sky">03</div>
+          <h3>100% Protection From Online Booking Frauds</h3>
+          <p>Skip unverified portals and automated bots—every flight, hotel, and itinerary is booked through authorised channels with direct human accountability.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num num-orange">04</div>
+          <h3>Tailor-Made Itineraries, Never Off-the-Shelf</h3>
+          <p>We design every holiday around your travelers' ages, group size, special occasion, and travel purpose—ensuring a well-paced, memorable experience.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num num-sky">05</div>
+          <h3>Doorstep &amp; End-to-End Visa File Management</h3>
+          <p>From systematic document sequencing to biometric appointment scheduling, we handle the entire visa process so you visit the visa centre only when mandatory.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num num-navy">06</div>
+          <h3>Direct Human Support &amp; Two Delhi Offices</h3>
+          <p>Reach real travel specialists instantly via phone, WhatsApp, or in person at our <strong>Naya Bazaar</strong> and <strong>Kalyan Vihar</strong> desks whenever plans change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office Locations -->
+  <section id="offices" class="offices-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker text-navy">VISIT OUR DESKS</span>
+        <h2>Our Offices in New Delhi</h2>
+        <p>Walk in for personal itinerary consultations, passport &amp; visa documentation, and instant ticketing.</p>
+      </div>
+
+      <div class="offices-grid">
+        <div class="office-card">
+          <div class="office-tag tag-navy">HEAD OFFICE</div>
+          <h3>Naya Bazaar, Central Delhi</h3>
+          <p class="office-address">
+            2685, 2nd Floor, Gali Patte Wali,<br />
+            Naya Bazaar, Delhi – 110006, India
+          </p>
+          <div class="office-links">
+            <a href="https://www.google.com/maps/search/?api=1&query=2685+Gali+Patte+Wali+Naya+Bazaar+Delhi+110006" target="_blank" rel="noopener" class="map-link">Open in Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="office-card">
+          <div class="office-tag tag-sky">BRANCH OFFICE</div>
+          <h3>Kalyan Vihar, North Delhi</h3>
+          <p class="office-address">
+            Flat Number 17, First Floor, Maa Kalyani Kunj,<br />
+            Kalyan Vihar, Delhi – 110009, India
+          </p>
+          <div class="office-links">
+            <a href="https://www.google.com/maps/search/?api=1&query=Maa+Kalyani+Kunj+Kalyan+Vihar+Delhi+110009" target="_blank" rel="noopener" class="map-link">Open in Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>Subhash Travel Service</h3>
+        <p class="footer-tagline">We convert your travel dreams into reality!</p>
+        <p class="footer-legacy">A 3-Generation Legacy Since 1984 • India’s Very First Authorised IRCTC E-Ticketing Agent</p>
+      </div>
+      <div class="footer-contact">
+        <p><strong>24/7 Travel Support &amp; Bookings</strong></p>
+        <p><a href="tel:+919810058009">+91 98100 58009</a> &nbsp;|&nbsp; <a href="tel:+918750058009">+91 87500 58009</a></p>
+        <p class="footer-email"><a href="mailto:subhashtravelservice@gmail.com">subhashtravelservice@gmail.com</a></p>
+        <p class="footer-domain">www.subhashtravelservice.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Subhash Travel Service. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ICICI UPI QR Payment Modal -->
+  <div class="pay-modal-backdrop" id="payModalBackdrop" aria-hidden="true">
+    <div class="pay-modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+      <button type="button" class="pay-modal-close" id="closePayModal" aria-label="Close Payment QR">✕</button>
+      <div class="pay-modal-header">
+        <span class="pay-badge">OFFICIAL UPI PAYMENT</span>
+        <h3 id="payModalTitle">M/S. SUBHASH TRAVEL SERVICE</h3>
+        <p>Scan using GPay, PhonePe, Paytm, BHIM, or iMobile</p>
+      </div>
+      <div class="pay-qr-frame">
+        <img src="QR STS ICICI.jpeg" alt="Subhash Travel Service ICICI Bank UPI QR Code" class="pay-qr-img" />
+      </div>
+      <div class="pay-modal-footer">
+        <p class="pay-note">After completing payment, please share the screenshot on WhatsApp for instant booking confirmation.</p>
+        <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20have%20completed%20my%20UPI%20payment.%20Sharing%20the%20payment%20screenshot%20shortly." target="_blank" rel="noopener" class="btn btn-emerald btn-full">
+          Share Payment Screenshot on WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Call & WhatsApp Action Dock (Stacked Vertically) -->
+  <div class="floating-dock">
+    <!-- Call Popup -->
+    <div class="dock-popup" id="callPopup">
+      <div class="dock-popup-header header-navy">
+        <strong>Call Subhash Travel Service</strong>
+        <span>Tap a number to dial directly</span>
+      </div>
+      <a href="tel:+919810058009" class="dock-option">
+        <span class="dock-dot dot-navy"></span>
+        <div>
+          <strong>Desk 1: +91 98100 58009</strong>
+          <small>Direct Voice Call</small>
+        </div>
+      </a>
+      <a href="tel:+918750058009" class="dock-option">
+        <span class="dock-dot dot-sky"></span>
+        <div>
+          <strong>Desk 2: +91 87500 58009</strong>
+          <small>Direct Voice Call</small>
+        </div>
+      </a>
+    </div>
+
+    <!-- WhatsApp Popup -->
+    <div class="dock-popup" id="waPopup">
+      <div class="dock-popup-header header-emerald">
+        <strong>WhatsApp Desk</strong>
+        <span>Choose a WhatsApp number</span>
+      </div>
+      <a href="https://wa.me/919810058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noopener" class="dock-option">
+        <span class="dock-dot dot-emerald"></span>
+        <div>
+          <strong>Desk 1: +91 98100 58009</strong>
+          <small>Rail, Flights, Holidays &amp; Corporate</small>
+        </div>
+      </a>
+      <a href="https://wa.me/918750058009?text=Hello%20Subhash%20Travel%20Service%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noopener" class="dock-option">
+        <span class="dock-dot dot-emerald"></span>
+        <div>
+          <strong>Desk 2: +91 87500 58009</strong>
+          <small>Visa, Hotel Reservations &amp; Support</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="dock-buttons">
+      <button type="button" class="dock-btn btn-pay-float open-pay-modal" aria-label="Pay Here via UPI QR">
+        💳 Pay Here
+      </button>
+      <button class="dock-btn btn-call-float" id="callFloatBtn" aria-label="Call Us Directly">
+        📞 Call Now
+      </button>
+      <button class="dock-btn btn-wa-float" id="waFloatBtn" aria-label="Chat on WhatsApp">
+        💬 WhatsApp Booking
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
