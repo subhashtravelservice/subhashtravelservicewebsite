@@ -178,4 +178,166 @@ ${data.name}`
       window.location.href = `mailto:subhashtravelservice@gmail.com?subject=${subject}&body=${body}`;
     });
   }
+
+  // Smooth Page Transition & Top Progress Indicator for internal .html links
+  const progressBar = document.createElement('div');
+  progressBar.className = 'nav-progress-bar';
+  document.body.appendChild(progressBar);
+
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+    progressBar.style.width = '0%';
+    progressBar.style.opacity = '0';
+  });
+
+  document.querySelectorAll('a[href]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('tel:') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('https://') ||
+        href.startsWith('http://') ||
+        anchor.target === '_blank' ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      progressBar.style.opacity = '1';
+      progressBar.style.width = '75%';
+      document.body.classList.add('page-leaving');
+
+      setTimeout(() => {
+        progressBar.style.width = '100%';
+        window.location.href = href;
+      }, 210);
+    });
+  });
+
+
+  // =========================================================
+  // Mobile Horizontal Scroll Wheel & Single-Page Directional Slide
+  // =========================================================
+  const wheelTrack = document.getElementById('mobileWheelTrack');
+  const wheelItems = document.querySelectorAll('.wheel-item[data-view]');
+  const mobileViews = document.querySelectorAll('.mobile-single-view');
+  const viewOrder = ['home', 'about', 'services', 'enquiry', 'contact'];
+  let currentMobileView = 'home';
+  let wheelScrollTimer = null;
+
+  function isMobileViewport() {
+    return window.innerWidth <= 768;
+  }
+
+  function centerWheelPill(targetPill, smooth = true) {
+    if (!wheelTrack || !targetPill) return;
+    const trackRect = wheelTrack.getBoundingClientRect();
+    const pillRect = targetPill.getBoundingClientRect();
+    const offset =
+      wheelTrack.scrollLeft +
+      (pillRect.left - trackRect.left) -
+      trackRect.width / 2 +
+      pillRect.width / 2;
+    wheelTrack.scrollTo({
+      left: offset,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
+  }
+
+  function switchMobileView(nextView, smoothWheel = true) {
+    if (!isMobileViewport() || !mobileViews.length) return;
+    if (!viewOrder.includes(nextView)) return;
+
+    const prevIdx = viewOrder.indexOf(currentMobileView);
+    const nextIdx = viewOrder.indexOf(nextView);
+    const directionClass = nextIdx >= prevIdx ? 'slide-in-right' : 'slide-in-left';
+
+    wheelItems.forEach((item) => {
+      const isMatch = item.dataset.view === nextView;
+      item.classList.toggle('active', isMatch);
+      if (isMatch && smoothWheel) {
+        centerWheelPill(item, true);
+      }
+    });
+
+    if (nextView !== currentMobileView) {
+      mobileViews.forEach((sec) => {
+        sec.classList.remove('active-view', 'slide-in-right', 'slide-in-left');
+        if (sec.dataset.view === nextView) {
+          sec.classList.add('active-view', directionClass);
+        }
+      });
+      currentMobileView = nextView;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  // Click on wheel pill
+  wheelItems.forEach((pill) => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchMobileView(pill.dataset.view, true);
+    });
+  });
+
+  // Scroll wheel snap detection: automatically selects centered page pill
+  if (wheelTrack && wheelItems.length) {
+    wheelTrack.addEventListener(
+      'scroll',
+      () => {
+        if (!isMobileViewport()) return;
+        clearTimeout(wheelScrollTimer);
+        wheelScrollTimer = setTimeout(() => {
+          const trackCenter =
+            wheelTrack.getBoundingClientRect().left + wheelTrack.offsetWidth / 2;
+          let closestPill = null;
+          let minDist = Infinity;
+
+          wheelItems.forEach((pill) => {
+            const rect = pill.getBoundingClientRect();
+            const pillCenter = rect.left + rect.width / 2;
+            const dist = Math.abs(trackCenter - pillCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestPill = pill;
+            }
+          });
+
+          if (closestPill && closestPill.dataset.view !== currentMobileView) {
+            switchMobileView(closestPill.dataset.view, false);
+          }
+        }, 120);
+      },
+      { passive: true }
+    );
+  }
+
+  // Intercept internal page links on mobile to switch single-page view instead of reloading
+  document.querySelectorAll('a[data-mobile-target]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (isMobileViewport() && mobileViews.length) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const targetView = link.getAttribute('data-mobile-target');
+        switchMobileView(targetView, true);
+      }
+    }, true);
+  });
+
+  // Initialize wheel centering on load / resize
+  function initMobileWheel() {
+    if (isMobileViewport() && wheelItems.length) {
+      const activePill = document.querySelector(`.wheel-item[data-view="${currentMobileView}"]`);
+      if (activePill) centerWheelPill(activePill, false);
+    }
+  }
+  initMobileWheel();
+  window.addEventListener('resize', initMobileWheel);
+
 });
