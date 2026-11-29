@@ -105,6 +105,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Hide floating action dock on mobile when footer enters viewport
+  const footerEl = document.querySelector('.site-footer');
+  const floatingDock = document.querySelector('.floating-dock');
+
+  if (footerEl && floatingDock) {
+    let footerInView = false;
+
+    const syncDockOnMobile = () => {
+      const isMobile = window.innerWidth <= 768;
+      floatingDock.classList.toggle('is-hidden', isMobile && footerInView);
+      if (isMobile && footerInView) {
+        if (callPopup) callPopup.classList.remove('open');
+        if (waPopup) waPopup.classList.remove('open');
+      }
+    };
+
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === footerEl) {
+            footerInView = entry.isIntersecting;
+            syncDockOnMobile();
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.05
+      }
+    );
+
+    footerObserver.observe(footerEl);
+    window.addEventListener('resize', syncDockOnMobile);
+  }
+
   // Fast Track Enquiry Form helpers
   function getQuickFields() {
     return {
@@ -341,3 +376,4 @@ ${data.name}`
   window.addEventListener('resize', initMobileWheel);
 
 });
+```[cite: 2]
