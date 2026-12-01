@@ -1508,3 +1508,20 @@ body.page-leaving {
     display: none !important;
   }
 }
+
+
+/* =========================================================
+   Remove Desktop Menu Bar (Keep Mobile Scroll Wheel Only)
+   ========================================================= */
+.header-nav-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header-nav-bar {
+    display: flex;
+    padding-top: 8px;
+    padding-bottom: 4px;
+    overflow: hidden;
+  }
+}
