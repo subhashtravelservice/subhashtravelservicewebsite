@@ -1,9 +1,6 @@
 // Subhash Travel Service — Interactive Pay QR, Call, WhatsApp, Email & Navigation Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile navigation toggle & auto-close + sticky header scroll offset
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mainNav = document.getElementById('mainNav');
   const siteHeader = document.querySelector('.site-header');
 
   function updateHeaderOffset() {
@@ -16,27 +13,17 @@ document.addEventListener('DOMContentLoaded', () => {
   updateHeaderOffset();
   window.addEventListener('resize', updateHeaderOffset);
 
-  if (mobileMenuBtn && mainNav) {
-    mobileMenuBtn.addEventListener('click', () => {
-      mainNav.classList.toggle('active');
-    });
-
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('active');
-        updateHeaderOffset();
-      });
-    });
-  }
-
   // ICICI UPI QR Payment Modal
   const payModalBackdrop = document.getElementById('payModalBackdrop');
   const closePayModalBtn = document.getElementById('closePayModal');
   const payTriggers = document.querySelectorAll('.open-pay-modal');
+  const callFloatBtn = document.getElementById('callFloatBtn');
+  const callPopup = document.getElementById('callPopup');
+  const waFloatBtn = document.getElementById('waFloatBtn');
+  const waPopup = document.getElementById('waPopup');
 
   function openPayModal(e) {
     if (e) e.preventDefault();
-    if (mainNav) mainNav.classList.remove('active');
     if (callPopup) callPopup.classList.remove('open');
     if (waPopup) waPopup.classList.remove('open');
     if (payModalBackdrop) {
@@ -75,11 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Floating Call & WhatsApp popups
-  const callFloatBtn = document.getElementById('callFloatBtn');
-  const callPopup = document.getElementById('callPopup');
-  const waFloatBtn = document.getElementById('waFloatBtn');
-  const waPopup = document.getElementById('waPopup');
-
   if (callFloatBtn && callPopup) {
     callFloatBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -152,27 +134,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const subject = encodeURIComponent(`Travel Enquiry: ${data.service} - ${data.name}`);
       const body = encodeURIComponent(
-        `Hello Subhash Travel Service,
-
-` +
-        `Please find my travel enquiry details below:
-
-` +
-        `Name: ${data.name}
-` +
-        `Phone / WhatsApp: ${data.phone}
-` +
-        `Service Needed: ${data.service}
-` +
-        `Destination / Route: ${data.dest}
-` +
-        `Preferred Travel Date: ${data.date}
-` +
-        `Special Requirements: ${data.notes}
-
-` +
-        `Regards,
-${data.name}`
+        `Hello Subhash Travel Service,\n\n` +
+        `Please find my travel enquiry details below:\n\n` +
+        `Name: ${data.name}\n` +
+        `Phone / WhatsApp: ${data.phone}\n` +
+        `Service Needed: ${data.service}\n` +
+        `Destination / Route: ${data.dest}\n` +
+        `Preferred Travel Date: ${data.date}\n` +
+        `Special Requirements: ${data.notes}\n\n` +
+        `Regards,\n${data.name}`
       );
 
       window.location.href = `mailto:subhashtravelservice@gmail.com?subject=${subject}&body=${body}`;
@@ -219,7 +189,6 @@ ${data.name}`
       }, 210);
     });
   });
-
 
   // =========================================================
   // Mobile Horizontal Scroll Wheel & Single-Page Directional Slide
@@ -278,7 +247,6 @@ ${data.name}`
     }
   }
 
-  // Click on wheel pill
   wheelItems.forEach((pill) => {
     pill.addEventListener('click', (e) => {
       e.preventDefault();
@@ -286,7 +254,6 @@ ${data.name}`
     });
   });
 
-  // Scroll wheel snap detection: automatically selects centered page pill
   if (wheelTrack && wheelItems.length) {
     wheelTrack.addEventListener(
       'scroll',
@@ -318,7 +285,6 @@ ${data.name}`
     );
   }
 
-  // Intercept internal page links on mobile to switch single-page view instead of reloading
   document.querySelectorAll('a[data-mobile-target]').forEach((link) => {
     link.addEventListener('click', (e) => {
       if (isMobileViewport() && mobileViews.length) {
@@ -330,7 +296,6 @@ ${data.name}`
     }, true);
   });
 
-  // Initialize wheel centering on load / resize
   function initMobileWheel() {
     if (isMobileViewport() && wheelItems.length) {
       const activePill = document.querySelector(`.wheel-item[data-view="${currentMobileView}"]`);
@@ -339,5 +304,4 @@ ${data.name}`
   }
   initMobileWheel();
   window.addEventListener('resize', initMobileWheel);
-
 });
